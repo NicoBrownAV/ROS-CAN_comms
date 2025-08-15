@@ -1,0 +1,30 @@
+<launch>
+  <!-- Bridge for CAN0 -->
+  <node pkg="socketcan_bridge" type="socketcan_bridge_node" name="socketcan_bridge_can0" output="screen">
+    <param name="can_device" value="can0" />
+    <param name="baudrate" value="500000" />
+    <remap from="/can_tx" to="/can0_tx" />
+    <remap from="/can_rx" to="/can0_rx" /> 
+  </node>
+
+  <!-- Bridge for CAN1 -->
+  <node pkg="socketcan_bridge" type="socketcan_bridge_node" name="socketcan_bridge_can1" output="screen">
+    <param name="can_device" value="can1" />
+    <param name="baudrate" value="500000" />
+    <remap from="/can_tx" to="/can1_tx" />
+    <remap from="/can_rx" to="/can1_rx" />
+  </node>
+  
+  <!-- Bridge for CAN2 -->
+ <!-- <node pkg="socketcan_bridge" type="socketcan_bridge_node" name="socketcan_bridge_can2" output="screen">
+    <param name="can_device" value="can2" />
+    <param name="baudrate" value="500000" />
+    <remap from="can_tx" to="/can2_tx" />
+    <remap from="/can_rx" to="can2_rx" />
+  </node> -->
+
+  <!-- Decoder Node -->
+  <node pkg="custom_can" type="can_decoder.py" name="can_decoder" output="screen" launch-prefix="python3" />
+
+</launch>
+
