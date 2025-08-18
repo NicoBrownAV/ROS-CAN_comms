@@ -17,5 +17,5 @@ ROS1 package for CAN Bus communications
 ## Source in terminal
     source devel/setup.bash
 
-## Source in bashrc file (at bottom of file)
+## Source in home dir .bashrc file (at bottom of file)
     source ~/can_ws/devel/setup.bash
